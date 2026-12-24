@@ -15,8 +15,8 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 function tab(id){for(const s of['login','home','settings','chat'])$(s).hidden=s!=id;$('nav').hidden=id=='login'||id=='chat'}
 document.querySelectorAll('#nav button').forEach((b,i)=>b.onclick=()=>{$('drop').style.translate=i*96+'px';$('drop').style.scale='1.25';setTimeout(()=>$('drop').style.scale='1',250);tab(b.dataset.t);if(b.id=='people')$('find').focus()});
 $('google').onclick=()=>U.signInWithPopup(auth,new U.GoogleAuthProvider());
-$('link').onclick=async()=>{const m=$('mail').value.trim();await U.sendSignInLinkToEmail(auth,m,{url:location.origin,handleCodeInApp:true});localStorage.mail=m;alert('Ссылка отправлена. Проверьте почту и «Спам».')};
-if(U.isSignInWithEmailLink(auth,location.href)){const m=localStorage.mail||prompt('Введите вашу почту ещё раз');U.signInWithEmailLink(auth,m,location.href).then(()=>history.replaceState(0,'','/')).catch(fail)}
+$('link').onclick=async()=>{const m=$('mail').value.trim();await U.sendSignInLinkToEmail(auth,m,{url:location.origin+location.pathname,handleCodeInApp:true});localStorage.mail=m;alert('Ссылка отправлена. Проверьте почту и «Спам».')};
+if(U.isSignInWithEmailLink(auth,location.href)){const m=localStorage.mail||prompt('Введите вашу почту ещё раз');U.signInWithEmailLink(auth,m,location.href).then(()=>history.replaceState(0,'',location.pathname)).catch(fail)}
 $('out').onclick=async()=>{await U.signOut(auth);location.reload()};
 const note=(t,b)=>{if(document.hidden&&self.Notification?.permission=='granted')navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,tag:t,icon:'icons/192.png',vibrate:[200,100,200]}))};
 async function token(){if(self.Notification?.permission!='granted')return;const t=await M.getToken(M.getMessaging(app),{vapidKey:VAPID,serviceWorkerRegistration:await navigator.serviceWorker.ready});await setDoc(doc(db,'tokens',me.id),{t:F.arrayUnion(t)},{merge:true})}
