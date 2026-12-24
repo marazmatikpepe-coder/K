@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>K</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/180.png">
+<style>
+:root{--bg:#f2f6f4;--t:#0d1411;--g:#ffffffa8;--in:#fff;--me:#c6f3da;--a:#0c9b63;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#080b0a;--t:#eef5f1;--g:#161c19a8;--in:#222825;--me:#0f4d36;--a:#12d985}}
+*{box-sizing:border-box;margin:0;font:16px -apple-system,system-ui,sans-serif;color:var(--t)}
+body{background:var(--bg);height:100dvh;overflow:hidden}
+.glass{background:var(--g);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2e;box-shadow:0 8px 30px #0003;border-radius:26px}
+section{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));max-width:760px;margin:auto;animation:in .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+[hidden]{display:none!important}
+input{border:0;background:none;padding:12px;min-width:0;flex:1;outline:0}
+button{border:0;background:none;padding:10px 14px;border-radius:20px;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.9)}.p{background:var(--a);color:#021}
+.row{display:flex;align-items:center;gap:6px;padding:6px}
+.list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.item{padding:14px;text-align:left;flex:none}
+.msg{max-width:78%;padding:9px 13px;border-radius:19px;background:var(--in);align-self:flex-start;overflow-wrap:anywhere;animation:in .3s;flex:none}
+.msg.me{background:var(--me);align-self:flex-end}.msg img,.msg video{max-width:100%;border-radius:13px;display:block}
+.msg small{font-size:11px;opacity:.6;float:right;margin:6px 0 0 8px}
+#chat{background:var(--bg) center/cover;max-width:none}
+#nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;width:300px;padding:5px}
+#nav button{flex:1;z-index:1}#drop{position:absolute;top:5px;bottom:5px;left:5px;width:96px;border-radius:22px;background:#12d98538;backdrop-filter:blur(4px);transition:translate .5s cubic-bezier(.3,1.5,.5,1),scale .25s}
+#call{background:#030805ee;justify-content:center;align-items:center;z-index:5;max-width:none}#call video{max-width:100%;max-height:60%;border-radius:20px}#call *{color:#fff}
+#msgs{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%2312d985' stroke-opacity='.2' stroke-width='1.5'%3E%3Cpath d='M12 18h28v18H24l-8 7v-7h-4zM78 14l4 10 11 1-8 7 2 11-9-6-10 6 3-11-9-7 12-1zM25 82c8-14 22 4 0 18-22-14-8-32 0-18M70 90q10-18 20 0t20 0'/%3E%3C/svg%3E")}
+.row input{width:40px}audio{max-width:100%}
+</style>
+<section id="login" style="justify-content:center;align-items:center">
+<img src="icons/512.png" width="120" style="border-radius:30px" alt="K">
+<button class="p" id="google">Войти через Google</button>
+<div class="glass row"><input id="mail" type="email" placeholder="Ваша почта"><button id="link">Войти по ссылке</button></div></section>
+<section id="home" hidden><div class="glass row"><input id="find" placeholder="Юзернейм собеседника"><button id="go">Написать</button></div><div class="list" id="chats"></div></section>
+<section id="settings" hidden><div class="glass item"><b id="myName"></b><div id="myUser"></div></div><div class="glass row"><input id="uname" placeholder="Новый юзернейм"><button id="save">Сохранить</button></div>
+<button class="glass item" id="wall">Следующие обои</button><button class="glass item" id="notif">Включить уведомления</button><button class="glass item" id="out">Выйти</button></section>
+<nav id="nav" class="glass" hidden><i id="drop"></i><button data-t="home">Чаты</button><button id="people" data-t="home">Найти</button><button data-t="settings">Настройки</button></nav>
+<section id="chat" hidden><div class="glass row"><button id="back" aria-label="Назад">‹</button><b id="title" style="flex:1"></b><button id="audio">Звонок</button><button id="video">Видео</button></div>
+<div class="list" id="msgs"></div><div class="glass row"><label style="padding:8px">📎<input id="file" type="file" hidden></label><label><input id="raw" type="checkbox"> без сжатия</label><input id="text" placeholder="Сообщение"><button id="mic" aria-label="Голосовое">🎤</button><button id="send" class="p" aria-label="Отправить">➤</button></div></section>
+<section id="call" hidden><b id="callName"></b><video id="remote" autoplay playsinline></video><video id="local" autoplay playsinline muted style="max-height:20%"></video><div class="row"><button id="accept" class="p">Ответить</button><button id="mute">Микрофон</button><button id="hang" style="background:#d33">Завершить</button></div></section>
+<script src="wp.js"></script><script type="module" src="app.js"></script></html>
